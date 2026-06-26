@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rotating Fan</title>
+</head>
+<body style="margin:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#87CEEB;">
+
+    <!-- Fan -->
+    <div id="fan" style="
+        position:relative;
+        width:220px;
+        height:220px;
+        animation:spin 0.6s linear infinite;
+    ">
+
+        <!-- Blade 1 -->
+        <div style="
+            position:absolute;
+            width:30px;
+            height:100px;
+            background:#444;
+            border-radius:50px;
+            top:10px;
+            left:95px;
+        "></div>
+
+        <!-- Blade 2 -->
+        <div style="
+            position:absolute;
+            width:30px;
+            height:100px;
+            background:#444;
+            border-radius:50px;
+            transform:rotate(120deg);
+            transform-origin:15px 100px;
+            top:60px;
+            left:20px;
+        "></div>
+
+        <!-- Blade 3 -->
+        <div style="
+            position:absolute;
+            width:30px;
+            height:100px;
+            background:#444;
+            border-radius:50px;
+            transform:rotate(240deg);
+            transform-origin:15px 100px;
+            top:60px;
+            right:20px;
+        "></div>
+
+        <!-- Center -->
+        <div style="
+            position:absolute;
+            width:50px;
+            height:50px;
+            background:#000;
+            border-radius:50%;
+            top:85px;
+            left:85px;
+        "></div>
+
+    </div>
+
+    <style>
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <script>
+        const fan = document.getElementById("fan");
+        let speed = 0.6;
+
+        // Change speed every 3 seconds
+        setInterval(() => {
+            speed = speed === 0.6 ? 0.2 : 0.6;
+            fan.style.animation = `spin ${speed}s linear infinite`;
+        }, 3000);
+    </script>
+
+</body>
+</html>
